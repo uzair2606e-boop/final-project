@@ -1,467 +1,1007 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alberto Watch Company — Luxury Timepieces, Repair & Retail</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Bootstrap 5 CSS & Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
 
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="style.css">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Alberto Watch Company - Luxury Watches, Repair and Appraisal Services">
+
+    <title>Alberto Watch Company | Luxury Timepieces</title>
+
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+        rel="stylesheet">
+
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+
 </head>
+
+
 <body>
 
-  <!-- ==================== HEADER ==================== -->
-  <header class="site-header sticky-top">
-    <div class="container">
-      <div class="d-flex align-items-center justify-content-between py-3 gap-3">
 
-        <!-- Brand Logo -->
-        <a href="#home" class="brand-logo text-decoration-none">
-          <svg class="brand-crown" viewBox="0 0 64 36" fill="currentColor">
-            <path d="M4 30L0 10L17 21L32 4L47 21L64 10L60 30H4ZM6 33H58V36H6V33Z"/>
-            <circle cx="32" cy="2" r="2.5"/>
-            <circle cx="2" cy="7" r="2"/>
-            <circle cx="62" cy="7" r="2"/>
-          </svg>
-          <div>
-            <span class="brand-title d-block">ALBERTO</span>
-            <span class="brand-subtitle d-block">WATCH COMPANY</span>
-          </div>
+<!-- =====================================
+     NAVBAR SECTION
+===================================== -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <!-- Logo -->
+
+        <a class="navbar-brand" href="#home">
+
+            <i class="bi bi-watch"></i>
+
+            ALBERTO
+
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="main-nav d-none d-xl-flex align-items-center gap-3">
-          <a href="#home" class="nav-link active-link">Home</a>
 
-          <div class="nav-item dropdown">
-            <a href="#products" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Products</a>
-            <ul class="dropdown-menu dropdown-menu-dark custom-dropdown">
-              <li><button class="dropdown-item branch-jump" data-branch="Luxury">Luxury Line-Up</button></li>
-              <li><button class="dropdown-item branch-jump" data-branch="Vintage">Vintage Line-Up</button></li>
-              <li><button class="dropdown-item branch-jump" data-branch="Smart Watches">Smart Watches</button></li>
-              <li><button class="dropdown-item branch-jump" data-branch="Clocks">Classic Clocks</button></li>
+        <!-- Mobile Toggle Button -->
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- Navigation Menu -->
+
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link active" href="#home">
+                        Home
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#products">
+                        Products
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#technology">
+                        Technology
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#gallery">
+                        Gallery
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#store">
+                        Store Locator
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#about">
+                        About Us
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link" href="#contact">
+                        Contact
+                    </a>
+
+                </li>
+
+
             </ul>
-          </div>
 
-          <a href="#technology" class="nav-link">Technology</a>
-          <a href="#price-list" class="nav-link">Price List</a>
-          <a href="#gallery" class="nav-link">Gallery</a>
-          <a href="#store-locator" class="nav-link">Stores</a>
-          <a href="#contact" class="nav-link">Contact</a>
-        </nav>
 
-        <!-- Right Controls: Live Search & Visitor Counter -->
-        <div class="d-flex align-items-center gap-2 gap-md-3">
-          
-          <!-- Live Header Search Input (Desktop) -->
-          <div class="search-box d-none d-md-flex align-items-center">
-            <i class="bi bi-search text-warning me-2"></i>
-            <input type="text" id="globalSearchInput" class="form-control form-control-sm bg-transparent border-0 text-light shadow-none" placeholder="Search watches, brands...">
-          </div>
+            <!-- Visitor Counter -->
 
-          <!-- Visitor Count -->
-          <div class="visitor-box d-none d-sm-flex" title="Live Portal Visitor Counter">
-            <div class="visitor-emblem">AW</div>
-            <div class="visitor-info">
-              <span class="visitor-label">Visitors</span>
-              <span id="visitorCount" class="visitor-num">11,990</span>
+            <div class="visitor-box ms-lg-3">
+
+                <i class="bi bi-people-fill"></i>
+
+                Visitors:
+
+                <span id="visitorCount">0</span>
+
             </div>
-          </div>
 
-          <!-- Mobile Hamburger -->
-          <button class="btn btn-outline-light d-xl-none" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-label="Toggle Menu">
-            <i class="bi bi-list fs-4"></i>
-          </button>
-        </div>
-      </div>
 
-      <!-- Mobile Menu & Mobile Search -->
-      <div class="collapse d-xl-none pb-3" id="mobileMenu">
-        <div class="mb-3">
-          <input type="text" id="mobileSearchInput" class="form-control bg-dark text-light border-secondary" placeholder="Search watches or brands...">
         </div>
-        <div class="d-flex flex-column gap-2">
-          <a href="#home" class="nav-link mobile-nav-item active-link">Home</a>
-          <a href="#products" class="nav-link mobile-nav-item">Products</a>
-          <a href="#technology" class="nav-link mobile-nav-item">Technology</a>
-          <a href="#price-list" class="nav-link mobile-nav-item">Price List</a>
-          <a href="#gallery" class="nav-link mobile-nav-item">Gallery</a>
-          <a href="#store-locator" class="nav-link mobile-nav-item">Store Locator</a>
-          <a href="#contact" class="nav-link mobile-nav-item">Contact Us</a>
-        </div>
-      </div>
+
     </div>
-  </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="home" class="hero-section">
-    <div class="hero-glow"></div>
+</nav>
+
+
+
+<!-- =====================================
+     HOME / HERO SECTION
+===================================== -->
+
+<section id="home" class="hero">
+
     <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <span class="hero-badge">Repair • Appraisal • Luxury Retail</span>
-          <h1 class="hero-title">Timeless Elegance <br /><span>On Your Wrist</span></h1>
-          <p class="hero-tagline">
-            Premium Watches <span class="divider">|</span> Classic Designs <span class="divider">|</span> Modern Style
-          </p>
-          <p class="hero-desc">
-            Alberto Watch Company offers an unparalleled selection of brand-new luxury timepieces alongside master watch repair, certified appraisals, and restoration services.
-          </p>
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="#products" class="btn-gold">Explore Product Line-Up →</a>
-            <a href="#price-list" class="btn-outline">Official Price List</a>
-          </div>
-        </div>
 
-        <div class="col-lg-6">
-          <div class="watch-frame">
-            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1000&q=85" alt="Alberto Flagship Chronograph" />
-            <div class="watch-overlay"></div>
-            <div class="watch-caption">
-              <div>
-                <p class="mb-1 text-uppercase" style="font-size: 11px; color: #F0D58C; letter-spacing: 0.15em;">Flagship Series</p>
-                <p class="mb-0" style="font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #FFF; font-weight: 600;">Rolex & Alberto Custom Collection</p>
-              </div>
-              <!-- <span class="price-tag-hero">2,450</span> -->
+        <h1>TIMELESS ELEGANCE</h1>
+
+        <p>
+            Discover Our Exclusive Collection
+            Of Luxury Timepieces
+        </p>
+
+
+        <a href="#products" class="btn btn-gold">
+
+            EXPLORE COLLECTION
+
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================
+     PRODUCTS SECTION
+===================================== -->
+
+<section id="products" class="container py-5">
+
+
+    <h2 class="section-title">
+
+        OUR COLLECTION
+
+    </h2>
+
+
+    <p class="text-center text-light mb-4">
+
+        Explore our finest selection of luxury watches.
+
+    </p>
+
+
+
+    <!-- Search Bar -->
+
+    <div class="row justify-content-center mb-4">
+
+        <div class="col-md-6">
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+
+                    <i class="bi bi-search"></i>
+
+                </span>
+
+
+                <input type="text"
+                       id="searchInput"
+                       class="form-control"
+                       placeholder="Search your favorite watch...">
+
             </div>
-          </div>
+
         </div>
-      </div>
+
     </div>
-  </section>
 
-  <!-- ==================== AUTHORIZED BRANDS STRIP ==================== -->
-  <div class="brands-strip">
-    <div class="container">
-      <div class="row text-center g-3">
-        <div class="col-6 col-md-3"><div class="brand-pill">ROLEX<span>Swiss Luxury</span></div></div>
-        <div class="col-6 col-md-3"><div class="brand-pill">MICHAEL KORS<span>Modern Designer</span></div></div>
-        <div class="col-6 col-md-3"><div class="brand-pill">CITIZEN ECO-DRIVE<span>Light-Powered Tech</span></div></div>
-        <div class="col-6 col-md-3"><div class="brand-pill">BULOVA<span>Precision Heritage</span></div></div>
-      </div>
+
+
+    <!-- Category Filters -->
+
+    <div class="text-center mb-4">
+
+
+        <button class="btn btn-gold filter-btn active"
+                data-category="All">
+
+            All Watches
+
+        </button>
+
+
+        <button class="btn btn-gold filter-btn"
+                data-category="Vintage">
+
+            Vintage
+
+        </button>
+
+
+        <button class="btn btn-gold filter-btn"
+                data-category="Luxury">
+
+            Luxury
+
+        </button>
+
+
+        <button class="btn btn-gold filter-btn"
+                data-category="Smart Watches">
+
+            Smart Watches
+
+        </button>
+
+
+        <button class="btn btn-gold filter-btn"
+                data-category="Classic">
+
+            Classic
+
+        </button>
+
+
     </div>
-  </div>
 
-  <!-- ==================== PRODUCTS LINE-UP & SEARCH RESULTS ==================== -->
-  <section id="products" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Product Line-Up</span>
-        <h2 class="section-title">Select a Watch or Clock Category</h2>
-        <p class="section-subtitle">Click on any category card to load watches in that line-up, or use the search bar to find any model instantly.</p>
-      </div>
 
-      <!-- Top Bar when inside a category or search -->
-      <div id="branchTopbar" class="branch-topbar">
-        <div>
-          <span style="font-size: 11px; color: #D4AF37; text-transform: uppercase; letter-spacing: 0.15em;">Browsing Collection</span>
-          <h3 id="activeBranchName" class="mb-0" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; color: #FFF;">Luxury Line-Up</h3>
-        </div>
-        <button id="btnBackAll" class="btn-back">← Back to All Line-Ups</button>
-      </div>
 
-      <!-- jQuery Spinner Loader -->
-      <div id="loader" class="loader-wrap">
-        <div class="spinner-border text-warning mb-2" role="status"></div>
-        <p id="loaderText" style="color: #F0D58C; font-size: 14px;">Loading Collection...</p>
-      </div>
+    <!-- Dynamic Product Cards -->
 
-      <!-- Dynamic Bootstrap Grid Row -->
-      <div id="displayRow" class="row g-4"></div>
+    <div id="productList" class="row g-4">
+
+        <!-- Products loaded through JSON -->
+
     </div>
-  </section>
 
-  <!-- ==================== TECHNOLOGY SECTION ==================== -->
-  <section id="technology" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Horological Engineering</span>
-        <h2 class="section-title">Technology Used in Our Watches</h2>
-        <p class="section-subtitle">Precision movements, solar-powered Eco-Drive cells, and sapphire crystal protection.</p>
-      </div>
 
-      <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-          <div class="tech-card h-100">
-            <div class="tech-num">01</div>
-            <h3>Automatic Perpetual</h3>
-            <p>Self-winding mechanical calibres with 72-hour power reserve and anti-magnetic hairsprings.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="tech-card h-100">
-            <div class="tech-num">02</div>
-            <h3>Eco-Drive Solar Core</h3>
-            <p>Powered by any natural or artificial light source — never requires a battery replacement.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="tech-card h-100">
-            <div class="tech-num">03</div>
-            <h3>Hybrid Bio-Telemetry</h3>
-            <p>AMOLED sapphire smart displays with ECG heart monitoring, GPS, and 14-day battery life.</p>
-          </div>
-        </div>
-        <div class="col-md-6 col-lg-3">
-          <div class="tech-card h-100">
-            <div class="tech-num">04</div>
-            <h3>Westminster Chime</h3>
-            <p>Precision brass pendulum escapements crafted for classic wall and mantel clocks.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ==================== COMPLETE PRICE LIST ==================== -->
-  <section id="price-list" class="section">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">2026 Retail Catalog</span>
-        <h2 class="section-title">Price List for All Watches</h2>
-        <p class="section-subtitle">Complete price list across Luxury, Vintage, Smart Watches, and Clocks.</p>
-      </div>
+</section>
 
-      <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-        <button class="filter-pill active" data-filter="All">All (12)</button>
-        <button class="filter-pill" data-filter="Luxury">Luxury</button>
-        <button class="filter-pill" data-filter="Vintage">Vintage</button>
-        <button class="filter-pill" data-filter="Smart Watches">Smart Watches</button>
-        <button class="filter-pill" data-filter="Clocks">Clocks</button>
-      </div>
 
-      <div class="table-responsive table-wrap">
-        <table class="table table-dark table-hover align-middle mb-0 price-table">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Watch / Clock Model</th>
-              <th>Line-Up</th>
-              <th>Brand / Movement</th>
-              <th>Price (USD)</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody id="priceTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
 
-  <!-- ==================== GALLERY SECTION ==================== -->
-  <section id="gallery" class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag">Visual Showcase</span>
-        <h2 class="section-title">Timepiece Gallery</h2>
-        <p class="section-subtitle">Click any photograph to view high-resolution timepiece details.</p>
-      </div>
+<!-- =====================================
+     PRODUCT DETAILS MODAL
+===================================== -->
 
-      <div class="row g-4">
-        <div class="col-sm-6 col-lg-3">
-          <div class="gallery-item open-watch-modal" data-id="1">
-            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80" alt="Luxury Chronograph" />
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="gallery-item open-watch-modal" data-id="4">
-            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=700&q=80" alt="Vintage Leather Watch" />
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="gallery-item open-watch-modal" data-id="7">
-            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=700&q=80" alt="Smart Watch" />
-          </div>
-        </div>
-        <div class="col-sm-6 col-lg-3">
-          <div class="gallery-item open-watch-modal" data-id="10">
-            <img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=700&q=80" alt="Classic Wall Clock" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="modal fade"
+     id="productModal"
+     tabindex="-1"
+     aria-hidden="true">
 
-  <!-- ==================== STORE LOCATOR & SUPPORT ==================== -->
-  <section id="store-locator" class="section">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <div class="info-box h-100">
-            <span class="section-tag">Authorized Boutiques</span>
-            <h3>Store Locator</h3>
-            <ul class="store-list">
-              <li>
-                <strong>New York Flagship Store & Appraisal Center</strong>
-                742 Fifth Avenue, Suite 1400, New York, NY 10019 • Mon–Sat: 10 AM – 8 PM
-              </li>
-              <li>
-                <strong>Chicago Magnificent Mile Showroom</strong>
-                540 N Michigan Ave, Chicago, IL 60611 • Mon–Sat: 10 AM – 7 PM
-              </li>
-              <li>
-                <strong>Beverly Hills Luxury Salon</strong>
-                328 N Rodeo Dr, Beverly Hills, CA 90210 • Daily: 11 AM – 7 PM
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <div id="support" class="col-lg-6">
-          <div class="info-box h-100">
-            <span class="section-tag">Repair & Appraisal</span>
-            <h3>Customer Support</h3>
-            <ul class="store-list">
-              <li>
-                <strong>Full-Service Watch Repair</strong>
-                Certified Swiss & Japanese movement overhaul, battery replacement, and water-pressure testing.
-              </li>
-              <li>
-                <strong>Certified Insurance Appraisals</strong>
-                Official valuation certificates for Rolex, Bulova, Citizen, and vintage heirloom timepieces.
-              </li>
-              <li>
-                <strong>5-Year Warranty Care</strong>
-                Dedicated service desk: concierge@albertowatches.com | +1 (212) 555-0194
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    <div class="modal-dialog modal-dialog-centered">
 
-  <!-- ==================== ABOUT US & CONTACT US ==================== -->
-  <section id="about" class="section section-alt">
-    <div class="container">
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <div class="info-box h-100">
-            <span class="section-tag">Our Organization</span>
-            <h3>About Us</h3>
-            <p style="color: #9CA3AF; font-size: 14px;">
-              Alberto Watch Company is a full-service watch repair, appraisal, and retail store offering Rolex, Michael Kors, Citizen Eco-Drive, Bulova, and bespoke clocks with first-class customer service.
-            </p>
-            <div id="contact" class="contact-details mt-3">
-              <p><span>Organization:</span> Alberto Watch Company</p>
-              <p><span>Email ID:</span> concierge@albertowatches.com</p>
-              <p><span>Contact Number:</span> +1 (212) 555-0194</p>
-              <p><span>Address:</span> 742 Fifth Avenue, Suite 1400, New York, NY 10019</p>
+
+        <div class="modal-content">
+
+
+            <div class="modal-header">
+
+
+                <h5 class="modal-title" id="modalTitle">
+
+                    Watch Details
+
+                </h5>
+
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+
+                </button>
+
+
             </div>
-          </div>
+
+
+
+            <div class="modal-body" id="modalBody">
+
+                <!-- Product Details Loaded Here -->
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-gold"
+                        data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+            </div>
+
+
         </div>
 
-        <div class="col-lg-6">
-          <div class="info-box h-100">
-            <span class="section-tag">Send an Inquiry</span>
-            <h3>Contact Us</h3>
-            <form id="contactForm" class="d-flex flex-column gap-3 mt-3">
-              <input type="text" class="form-control form-input" placeholder="Your Full Name" required />
-              <input type="email" class="form-control form-input" placeholder="Your Email Address" required />
-              <textarea rows="4" class="form-control form-input" placeholder="Inquire about watches, repair, or appraisal..." required></textarea>
-              <button type="submit" class="btn-gold justify-content-center">Submit Inquiry</button>
-            </form>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
+</div>
+
+
+
+<!-- =====================================
+     TECHNOLOGY SECTION
+===================================== -->
+
+<section id="technology" class="py-5">
+
+
     <div class="container">
-      <div class="row g-4 pb-4">
-        <div class="col-lg-4">
-          <h4 class="brand-title" style="font-size: 20px; margin-bottom: 10px;">ALBERTO WATCH COMPANY</h4>
-          <p style="color: #9CA3AF; font-size: 13px;">
-            Full-service watch repair, appraisal, and luxury timepiece retail store.
-          </p>
-        </div>
 
-        <div class="col-6 col-lg-2">
-          <h5 class="footer-heading">Site Map</h5>
-          <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#products">Products</a></li>
-            <li><a href="#technology">Technology</a></li>
-            <li><a href="#price-list">Price List</a></li>
-          </ul>
-        </div>
 
-        <div class="col-6 col-lg-3">
-          <h5 class="footer-heading">Product Line-Up</h5>
-          <ul class="footer-links">
-            <li><a href="#products" class="branch-jump" data-branch="Luxury">Luxury Watches</a></li>
-            <li><a href="#products" class="branch-jump" data-branch="Vintage">Vintage Watches</a></li>
-            <li><a href="#products" class="branch-jump" data-branch="Smart Watches">Smart Watches</a></li>
-            <li><a href="#products" class="branch-jump" data-branch="Clocks">Classic Clocks</a></li>
-          </ul>
-        </div>
+        <h2 class="section-title">
 
-        <div class="col-12 col-lg-3">
-          <h5 class="footer-heading">Quick Links</h5>
-          <ul class="footer-links">
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#store-locator">Store Locator</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#contact">Contact Us</a></li>
-          </ul>
-        </div>
-      </div>
+            WATCH TECHNOLOGY
 
-      <div class="footer-bottom">
-        © 2026 Alberto Watch Company. All Rights Reserved. | Email: concierge@albertowatches.com | Tel: +1 (212) 555-0194
-      </div>
-    </div>
-  </footer>
+        </h2>
 
-  <!-- ==================== CONTINUOUS BOTTOM SCROLLING TICKER ==================== -->
-  <div class="bottom-ticker">
-    <div id="tickerText" class="ticker-track">
-      Welcome to Alberto Watch Company • Loading current date, time, and geolocation...
-    </div>
-  </div>
 
-  <!-- ==================== BOOTSTRAP WATCH DETAILS MODAL ==================== -->
-  <div class="modal fade" id="watchModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content custom-modal">
-        <div class="modal-header border-secondary">
-          <div>
-            <span id="modalCategory" class="section-tag d-block mb-0">Luxury</span>
-            <h5 class="modal-title" id="modalTitle" style="font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #FFF;">Watch Name</h5>
-          </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row g-4 align-items-center">
-            <div class="col-md-5">
-              <img id="modalImg" class="img-fluid rounded border border-secondary" src="" alt="Watch Detail" />
+        <p class="text-center text-light mb-5">
+
+            Discover the technology behind our
+            premium timepieces.
+
+        </p>
+
+
+
+        <div class="row g-4">
+
+
+            <!-- Quartz Technology -->
+
+            <div class="col-md-4">
+
+
+                <div class="technology-card text-center">
+
+
+                    <i class="bi bi-clock-history tech-icon"></i>
+
+
+                    <h4>Quartz Movement</h4>
+
+
+                    <p>
+
+                        Accurate timekeeping technology
+                        powered by battery.
+
+                    </p>
+
+
+                </div>
+
+
             </div>
-            <div class="col-md-7">
-              <p id="modalPrice" class="product-price fs-3 mb-3">$2,450</p>
-              <ul class="modal-specs" id="modalSpecs"></ul>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer border-secondary">
-          <a href="#contact" class="btn-outline" data-bs-dismiss="modal" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">Inquire at Boutique</a>
-          <button type="button" class="btn-gold" data-bs-dismiss="modal">Close Window</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- jQuery 3.7 & Bootstrap 5 Bundle JS -->
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js"></script>
+
+
+            <!-- Automatic Technology -->
+
+            <div class="col-md-4">
+
+
+                <div class="technology-card text-center">
+
+
+                    <i class="bi bi-gear-wide-connected tech-icon"></i>
+
+
+                    <h4>Automatic Movement</h4>
+
+
+                    <p>
+
+                        Mechanical movement technology
+                        powered by wrist motion.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Eco Drive Technology -->
+
+            <div class="col-md-4">
+
+
+                <div class="technology-card text-center">
+
+
+                    <i class="bi bi-sun tech-icon"></i>
+
+
+                    <h4>Eco-Drive Technology</h4>
+
+
+                    <p>
+
+                        Innovative light-powered watch
+                        technology.
+
+                    </p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     GALLERY SECTION
+===================================== -->
+
+<section id="gallery" class="container py-5">
+
+
+    <h2 class="section-title">
+
+        WATCH GALLERY
+
+    </h2>
+
+
+    <p class="text-center text-light mb-5">
+
+        Explore our beautiful watch collection.
+
+    </p>
+
+
+
+    <div class="row g-4">
+
+
+        <div class="col-md-4 col-sm-6">
+
+            <div class="gallery-item">
+
+                <img src="images/watch1.jpg"
+                     alt="Luxury Gold Watch"
+                     onerror="this.src='https://placehold.co/600x400?text=Luxury+Watch'">
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4 col-sm-6">
+
+            <div class="gallery-item">
+
+                <img src="images/watch2.jpg"
+                     alt="Classic Watch"
+                     onerror="this.src='https://placehold.co/600x400?text=Classic+Watch'">
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4 col-sm-6">
+
+            <div class="gallery-item">
+
+                <img src="images/watch3.jpg"
+                     alt="Vintage Watch"
+                     onerror="this.src='https://placehold.co/600x400?text=Vintage+Watch'">
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     STORE LOCATOR
+===================================== -->
+
+<section id="store" class="py-5">
+
+
+    <div class="container">
+
+
+        <h2 class="section-title">
+
+            FIND OUR STORE
+
+        </h2>
+
+
+        <div class="row justify-content-center">
+
+
+            <div class="col-md-8 text-center">
+
+
+                <i class="bi bi-geo-alt-fill store-icon"></i>
+
+
+                <h4>Alberto Watch Company</h4>
+
+
+                <p class="text-light">
+
+                    Visit our store for luxury watches,
+                    repairs and appraisal services.
+
+                </p>
+
+
+                <p class="text-warning">
+
+                    Store Address: Add your verified
+                    business address here.
+
+                </p>
+
+
+                <button class="btn btn-gold"
+                        id="locationBtn">
+
+                    <i class="bi bi-geo-alt"></i>
+
+                    Find My Location
+
+                </button>
+
+
+                <p id="locationResult"
+                   class="text-warning mt-3">
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     ABOUT US
+===================================== -->
+
+<section id="about" class="py-5">
+
+
+    <div class="container">
+
+
+        <h2 class="section-title">
+
+            ABOUT ALBERTO
+
+        </h2>
+
+
+
+        <div class="row align-items-center">
+
+
+            <div class="col-md-6">
+
+
+                <img src="images/banner.jpg"
+                     class="img-fluid rounded"
+                     alt="Alberto Watch Company"
+                     onerror="this.src='https://placehold.co/700x450?text=Alberto+Watches'">
+
+
+            </div>
+
+
+
+            <div class="col-md-6">
+
+
+                <h3 class="text-warning">
+
+                    Our Story
+
+                </h3>
+
+
+                <p>
+
+                    Alberto Watch Company is a full-service
+                    watch repair, appraisal and retail store.
+
+                    We offer a wide selection of luxury
+                    timepieces and quality customer service.
+
+                </p>
+
+
+                <p>
+
+                    Our collection includes premium watches
+                    from renowned brands such as Rolex,
+                    Citizen, Bulova and Michael Kors.
+
+                </p>
+
+
+                <p>
+
+                    Our mission is to provide quality
+                    watches and professional services
+                    to our valued customers.
+
+                </p>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     CONTACT US
+===================================== -->
+
+<section id="contact" class="py-5">
+
+
+    <div class="container">
+
+
+        <h2 class="section-title">
+
+            CONTACT US
+
+        </h2>
+
+
+
+        <div class="row g-4">
+
+
+            <!-- Email -->
+
+            <div class="col-md-4">
+
+
+                <div class="contact-card text-center">
+
+
+                    <i class="bi bi-envelope-fill contact-icon"></i>
+
+
+                    <h5>Email Address</h5>
+
+
+                    <p>info@albertowatch.com</p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Phone -->
+
+            <div class="col-md-4">
+
+
+                <div class="contact-card text-center">
+
+
+                    <i class="bi bi-telephone-fill contact-icon"></i>
+
+
+                    <h5>Phone Number</h5>
+
+
+                    <p>+1 000 000 0000</p>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Address -->
+
+            <div class="col-md-4">
+
+
+                <div class="contact-card text-center">
+
+
+                    <i class="bi bi-geo-alt-fill contact-icon"></i>
+
+
+                    <h5>Our Address</h5>
+
+
+                    <p>Add Your Store Address</p>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     SITEMAP
+===================================== -->
+
+<section id="sitemap" class="py-5">
+
+
+    <div class="container text-center">
+
+
+        <h2 class="section-title">
+
+            SITE MAP
+
+        </h2>
+
+
+
+        <div class="sitemap-links">
+
+
+            <a href="#home">Home</a>
+
+            <a href="#products">Products</a>
+
+            <a href="#technology">Technology</a>
+
+            <a href="#gallery">Gallery</a>
+
+            <a href="#store">Store Locator</a>
+
+            <a href="#about">About Us</a>
+
+            <a href="#contact">Contact Us</a>
+
+
+        </div>
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+
+    <div class="container">
+
+
+        <h3 class="footer-logo">
+
+            ALBERTO
+
+        </h3>
+
+
+        <p>
+
+            Timeless Elegance. Exceptional Quality.
+
+        </p>
+
+
+        <div class="social-links">
+
+
+            <a href="#" aria-label="Facebook">
+
+                <i class="bi bi-facebook"></i>
+
+            </a>
+
+
+            <a href="#" aria-label="Instagram">
+
+                <i class="bi bi-instagram"></i>
+
+            </a>
+
+
+            <a href="#" aria-label="Twitter">
+
+                <i class="bi bi-twitter-x"></i>
+
+            </a>
+
+
+        </div>
+
+
+        <hr>
+
+
+        <p>
+
+            &copy; <span id="currentYear"></span>
+            Alberto Watch Company.
+
+            All Rights Reserved.
+
+        </p>
+
+
+    </div>
+
+
+</footer>
+
+
+
+<!-- =====================================
+     BOTTOM DATE TIME LOCATION TICKER
+===================================== -->
+
+<div class="ticker">
+
+
+    <marquee id="tickerText"
+             scrollamount="5">
+
+        Welcome to Alberto Watch Company!
+
+    </marquee>
+
+
+</div>
+
+
+
+<!-- =====================================
+     JAVASCRIPT LIBRARIES
+===================================== -->
+
+
+<!-- jQuery -->
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- Custom JavaScript -->
+
+<script src="js/script.js"></script>
+
+
+
 </body>
+
 </html>

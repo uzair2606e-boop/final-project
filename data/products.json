@@ -1,0 +1,69 @@
+
+[
+  {
+    "id": 1,
+    "name": "Michael Kors Lexington",
+    "brand": "Michael Kors",
+    "category": "Luxury",
+    "price": 250,
+    "movement": "Quartz",
+    "color": "Gold",
+    "description": "Elegant luxury watch with premium gold finish.",
+    "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600"
+  },
+  {
+    "id": 2,
+    "name": "Citizen Eco-Drive",
+    "brand": "Citizen",
+    "category": "Classic",
+    "price": 320,
+    "movement": "Eco-Drive",
+    "color": "Silver",
+    "description": "Modern solar-powered watch with elegant design.",
+    "image": "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=600"
+  },
+  {
+    "id": 3,
+    "name": "Vintage Classic",
+    "brand": "Alberto",
+    "category": "Vintage",
+    "price": 180,
+    "movement": "Mechanical",
+    "color": "Brown",
+    "description": "Beautiful traditional vintage wristwatch.",
+    "image": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600"
+  },
+  {
+    "id": 4,
+    "name": "Modern Smart Watch",
+    "brand": "Alberto",
+    "category": "Smart Watches",
+    "price": 150,
+    "movement": "Digital",
+    "color": "Black",
+    "description": "Smart watch with modern digital features.",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
+  },
+  {
+    "id": 5,
+    "name": "Rolex Classic",
+    "brand": "Rolex",
+    "category": "Luxury",
+    "price": 500,
+    "movement": "Automatic",
+    "color": "Silver",
+    "description": "Premium luxury automatic timepiece.",
+    "image": "https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600"
+  },
+  {
+    "id": 6,
+    "name": "Bulova Heritage",
+    "brand": "Bulova",
+    "category": "Vintage",
+    "price": 220,
+    "movement": "Automatic",
+    "color": "Brown",
+    "description": "Classic heritage inspired wristwatch.",
+    "image": "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600"
+  }
+]
