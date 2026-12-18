@@ -1,37 +1,92 @@
 
-// ==================================
+// ==========================================
 // ALBERTO WATCH COMPANY
-// JAVASCRIPT FUNCTIONALITIES
-// ==================================
+// COMPLETE JAVASCRIPT
+// ==========================================
 
-// Store all products
 let products = [];
-
 let selectedCategory = "All";
+let userLocationText = "Location: Not requested";
 
-// Load products from JSON
+
+// ==========================================
+// 1. DOCUMENT READY
+// ==========================================
+
 $(document).ready(function () {
 
-    $.getJSON("data/products.json", function (data) {
+    console.log("Alberto Website Loaded Successfully!");
+
+    // Visitor Counter
+    updateVisitorCounter();
+
+    // Current Year
+    $("#currentYear").text(new Date().getFullYear());
+
+    // Load Products
+    loadProducts();
+
+    // Start Live Ticker
+    updateTicker();
+
+    setInterval(updateTicker, 1000);
+
+});
+
+
+// ==========================================
+// 2. VISITOR COUNTER
+// ==========================================
+
+function updateVisitorCounter() {
+
+    let visitors = Number(
+        localStorage.getItem("albertoVisitors") || 0
+    );
+
+    visitors++;
+
+    localStorage.setItem("albertoVisitors", visitors);
+
+    $("#visitorCount").text(visitors);
+
+}
+
+
+// ==========================================
+// 3. LOAD PRODUCTS FROM JSON
+// ==========================================
+
+function loadProducts() {
+
+    $.getJSON("data/products.json")
+
+    .done(function (data) {
 
         products = data;
 
         displayProducts(products);
 
-    }).fail(function () {
+        console.log("Products loaded:", products.length);
+
+    })
+
+    .fail(function (xhr, status, error) {
+
+        console.error("JSON Error:", error);
 
         $("#productList").html(
-            "<p class='text-danger text-center'>Unable to load products. Please check JSON file.</p>"
+            "<p class='text-danger text-center'>Products could not load.</p>"
         );
 
     });
 
-});
+}
 
 
-// ==================================
-// DISPLAY PRODUCTS
-// ==================================
+// ==========================================
+// 4. DISPLAY PRODUCTS
+// ==========================================
 
 function displayProducts(productArray) {
 
@@ -40,10 +95,11 @@ function displayProducts(productArray) {
     if (productArray.length === 0) {
 
         $("#productList").html(
-            "<h5 class='text-center text-warning'>No watches found!</h5>"
+            "<h5 class='text-warning text-center'>No watches found!</h5>"
         );
 
         return;
+
     }
 
     productArray.forEach(function (product) {
@@ -54,9 +110,10 @@ function displayProducts(productArray) {
 
             <div class="product-card">
 
-                <img src="${product.image}"
-                     alt="${product.name}"
-                     onerror="this.src='https://placehold.co/600x400?text=Watch'">
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    onerror="this.src='https://placehold.co/600x400?text=Watch'">
 
                 <div class="product-info">
 
@@ -70,8 +127,9 @@ function displayProducts(productArray) {
                         $${product.price}
                     </div>
 
-                    <button class="btn btn-gold mt-3"
-                            onclick="showDetails(${product.id})">
+                    <button
+                        class="btn btn-gold mt-3"
+                        onclick="showDetails(${product.id})">
 
                         View Details
 
@@ -92,11 +150,11 @@ function displayProducts(productArray) {
 }
 
 
-// ==================================
-// CATEGORY FILTER
-// ==================================
+// ==========================================
+// 5. CATEGORY FILTER
+// ==========================================
 
-$(".filter-btn").click(function () {
+$(".filter-btn").on("click", function () {
 
     selectedCategory = $(this).data("category");
 
@@ -109,9 +167,9 @@ $(".filter-btn").click(function () {
 });
 
 
-// ==================================
-// SEARCH FUNCTION
-// ==================================
+// ==========================================
+// 6. SEARCH PRODUCTS
+// ==========================================
 
 $("#searchInput").on("input", function () {
 
@@ -120,17 +178,11 @@ $("#searchInput").on("input", function () {
 });
 
 
-// ==================================
-// FILTER PRODUCTS
-// ==================================
-
 function filterProducts() {
 
-    let searchText = $("#searchInput")
-        .val()
-        .toLowerCase();
+    let searchText = $("#searchInput").val().toLowerCase();
 
-    let filteredProducts = products.filter(function (product) {
+    let filtered = products.filter(function (product) {
 
         let categoryMatch =
             selectedCategory === "All" ||
@@ -144,14 +196,14 @@ function filterProducts() {
 
     });
 
-    displayProducts(filteredProducts);
+    displayProducts(filtered);
 
 }
 
 
-// ==================================
-// PRODUCT DETAILS POPUP
-// ==================================
+// ==========================================
+// 7. PRODUCT DETAILS POPUP
+// ==========================================
 
 function showDetails(id) {
 
@@ -167,9 +219,10 @@ function showDetails(id) {
 
     $("#modalBody").html(`
 
-        <img src="${product.image}"
-             class="img-fluid rounded mb-3"
-             alt="${product.name}">
+        <img
+            src="${product.image}"
+            class="img-fluid rounded mb-3"
+            alt="${product.name}">
 
         <h5 class="text-warning">${product.name}</h5>
 
@@ -187,27 +240,176 @@ function showDetails(id) {
 
     `);
 
-    $("#productModal").modal("show");
+    let modalElement = document.getElementById("productModal");
+
+    let modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    modal.show();
 
 }
 
 
-// ==================================
-// MENU CLICK EFFECT
-// ==================================
+// ==========================================
+// 8. LIVE DATE AND TIME TICKER
+// ==========================================
 
-$(".nav-link").click(function () {
+function updateTicker() {
+
+    let now = new Date();
+
+    let date = now.toLocaleDateString();
+
+    let time = now.toLocaleTimeString();
+
+    let message =
+        "Welcome to Alberto Watch Company!     |     " +
+        "Date: " + date +
+        "     |     Time: " + time +
+        "     |     " + userLocationText;
+
+    $("#tickerText").text(message);
+
+}
+
+
+// ==========================================
+// 9. HTML5 GEOLOCATION
+// ==========================================
+
+$("#locationBtn").on("click", function () {
+
+    let button = $(this);
+
+    if (!navigator.geolocation) {
+
+        $("#locationResult").text(
+            "Your browser does not support Geolocation."
+        );
+
+        return;
+
+    }
+
+    button.prop("disabled", true).text("Getting Location...");
+
+    $("#locationResult").text(
+        "Please allow location permission in your browser."
+    );
+
+    navigator.geolocation.getCurrentPosition(
+
+        function (position) {
+
+            let latitude = position.coords.latitude;
+
+            let longitude = position.coords.longitude;
+
+            userLocationText =
+                "Location: " +
+                latitude.toFixed(4) + ", " +
+                longitude.toFixed(4);
+
+            $("#locationResult").html(
+                "<b>Location Found!</b><br>" +
+                "Latitude: " + latitude.toFixed(5) +
+                "<br>Longitude: " + longitude.toFixed(5)
+            );
+
+            // Update Google Map
+
+            let mapURL =
+                "https://maps.google.com/maps?q=" +
+                latitude + "," + longitude +
+                "&z=15&output=embed";
+
+            $("#locationMap").attr("src", mapURL);
+
+            // Update ticker
+
+            updateTicker();
+
+            button.prop("disabled", false).html(
+                '<i class="bi bi-geo-alt"></i> Find My Location'
+            );
+
+        },
+
+        function (error) {
+
+            let errorMessage = "Unable to get location.";
+
+            if (error.code === 1) {
+                errorMessage = "Location permission denied. Please allow location access.";
+            }
+
+            else if (error.code === 2) {
+                errorMessage = "Location information is unavailable.";
+            }
+
+            else if (error.code === 3) {
+                errorMessage = "Location request timed out. Please try again.";
+            }
+
+            $("#locationResult").text(errorMessage);
+
+            userLocationText = "Location: Unavailable";
+
+            updateTicker();
+
+            button.prop("disabled", false).html(
+                '<i class="bi bi-geo-alt"></i> Find My Location'
+            );
+
+        },
+
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+
+    );
+
+});
+
+
+// ==========================================
+// 10. GALLERY POPUP
+// ==========================================
+
+$(document).on("click", ".gallery-img", function () {
+
+    let imageSource = $(this).attr("src");
+
+    $("#galleryPopupImage").attr("src", imageSource);
+
+    let modalElement = document.getElementById("galleryModal");
+
+    let modal = bootstrap.Modal.getOrCreateInstance(modalElement);
+
+    modal.show();
+
+});
+
+
+// ==========================================
+// 11. NAVBAR ACTIVE MENU
+// ==========================================
+
+$(".nav-link").on("click", function () {
 
     $(".nav-link").removeClass("active");
 
     $(this).addClass("active");
 
+    $(".navbar-collapse").collapse("hide");
+
 });
 
 
-// ==================================
-// FADE ANIMATION
-// ==================================
+// ==========================================
+// 12. FADE ANIMATION
+// ==========================================
 
 $(document).ready(function () {
 

@@ -558,3 +558,84 @@ footer p {
 
 }
 
+
+/* ==================================
+   FIXED LIVE TICKER
+================================== */
+
+.ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 42px;
+    background: #d4af63;
+    color: #111;
+    overflow: hidden;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-track {
+    display: inline-block;
+    width: max-content;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: tickerMove 22s linear infinite;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@keyframes tickerMove {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Visitor Counter */
+
+.visitor-box {
+    color: #d4af63;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Map */
+
+#locationMap {
+    width: 100%;
+    height: 350px;
+    border: 2px solid #d4af63 !important;
+    border-radius: 10px;
+}
+
+/* Mobile */
+
+@media(max-width:576px) {
+    #locationMap {
+        height: 280px;
+    }
+
+    .ticker {
+        height: 38px;
+    }
+}
+
+
+
+
+/* Gallery Image Hover */
+
+.gallery-img {
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.gallery-img:hover {
+    filter: brightness(0.75);
+}
