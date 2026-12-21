@@ -34,19 +34,22 @@ $(document).ready(function () {
 });
 
 
+
+
 // ==========================================
-// 2. VISITOR COUNTER
+// 2. VISITOR COUNTER (Per Session)
 // ==========================================
 
 function updateVisitorCounter() {
 
-    let visitors = Number(
-        localStorage.getItem("albertoVisitors") || 0
-    );
+    let visitors = Number(localStorage.getItem("albertoVisitors") || 0);
 
-    visitors++;
-
-    localStorage.setItem("albertoVisitors", visitors);
+    // Check karein ke is tab/session mein pehle count hua hai ya nahi
+    if (!sessionStorage.getItem("visitedThisSession")) {
+        visitors++;
+        localStorage.setItem("albertoVisitors", visitors);
+        sessionStorage.setItem("visitedThisSession", "true");
+    }
 
     $("#visitorCount").text(visitors);
 
@@ -317,12 +320,13 @@ $("#locationBtn").on("click", function () {
 
             // Update Google Map
 
+           // Update Google Map
             let mapURL =
                 "https://maps.google.com/maps?q=" +
                 latitude + "," + longitude +
                 "&z=15&output=embed";
 
-            $("#locationMap").attr("src", mapURL);
+            $("#locationMap").attr("src", mapURL).removeAttr("hidden");
 
             // Update ticker
 
