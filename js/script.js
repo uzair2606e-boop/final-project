@@ -36,24 +36,41 @@ $(document).ready(function () {
 
 
 
+
+
 // ==========================================
-// 2. VISITOR COUNTER (Per Session)
+// VISITOR COUNTER - FIXED
 // ==========================================
 
 function updateVisitorCounter() {
 
     let visitors = Number(localStorage.getItem("albertoVisitors") || 0);
 
-    // Check karein ke is tab/session mein pehle count hua hai ya nahi
-    if (!sessionStorage.getItem("visitedThisSession")) {
+    // Shared browser-session cookie (same across tabs)
+    function getCookie(name) {
+        let match = document.cookie.match(
+            new RegExp('(?:^|; )' + name + '=([^;]*)')
+        );
+        return match ? decodeURIComponent(match[1]) : null;
+    }
+
+    let visited = getCookie("albertoVisitSession");
+
+    // Count only once per browser session
+    if (!visited) {
+
         visitors++;
+
         localStorage.setItem("albertoVisitors", visitors);
-        sessionStorage.setItem("visitedThisSession", "true");
+
+        // Session cookie: shared by tabs, normally cleared on browser close
+        document.cookie =
+            "albertoVisitSession=1; path=/; SameSite=Lax";
     }
 
     $("#visitorCount").text(visitors);
-
 }
+
 
 
 // ==========================================
