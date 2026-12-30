@@ -696,3 +696,30 @@ body {
 .gallery-img:hover {
     filter: brightness(0.75);
 }
+#store {
+    width: 100%;
+}
+
+#locationMap {
+    width: 100%;
+    height: 360px;
+    margin: 24px auto 0;
+    border: 2px solid #d4af63;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #222;
+    z-index: 1;
+}
+
+@media (max-width: 576px) {
+    #locationMap {
+        height: 280px;
+        margin: 18px auto 0;
+        border-radius: 10px;
+    }
+
+    #store .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+}

@@ -37,38 +37,35 @@ $(document).ready(function () {
 
 
 
-
 // ==========================================
 // VISITOR COUNTER - FIXED
 // ==========================================
 
 function updateVisitorCounter() {
+    const STORAGE_KEY = "albertoVisitors";
+    const VISIT_KEY = "albertoLastCountedVisit";
+    const VISIT_WINDOW = 24 * 60 * 60 * 1000;
 
-    let visitors = Number(localStorage.getItem("albertoVisitors") || 0);
+    let visitors = Number(localStorage.getItem(STORAGE_KEY) || 0);
+    const now = Date.now();
+    const lastVisit = Number(localStorage.getItem(VISIT_KEY) || 0);
 
-    // Shared browser-session cookie (same across tabs)
-    function getCookie(name) {
-        let match = document.cookie.match(
-            new RegExp('(?:^|; )' + name + '=([^;]*)')
-        );
-        return match ? decodeURIComponent(match[1]) : null;
-    }
-
-    let visited = getCookie("albertoVisitSession");
-
-    // Count only once per browser session
-    if (!visited) {
-
+    // Refresh ya new tab par 24 hours ke andar count nahi barhega
+    if (!lastVisit || (now - lastVisit) >= VISIT_WINDOW) {
         visitors++;
 
-        localStorage.setItem("albertoVisitors", visitors);
-
-        // Session cookie: shared by tabs, normally cleared on browser close
-        document.cookie =
-            "albertoVisitSession=1; path=/; SameSite=Lax";
+        localStorage.setItem(STORAGE_KEY, String(visitors));
+        localStorage.setItem(VISIT_KEY, String(now));
     }
 
     $("#visitorCount").text(visitors);
+
+    // Doosre open tabs mein bhi count update hoga
+    window.addEventListener("storage", function (event) {
+        if (event.key === STORAGE_KEY) {
+            $("#visitorCount").text(event.newValue || "0");
+        }
+    });
 }
 
 
@@ -290,109 +287,113 @@ function updateTicker() {
     $("#tickerText").text(message);
 
 }
+// ======================================
+// LEAFLET LOCATION MAP
+// ======================================
 
+let locationMap = null;
+let locationMarker = null;
 
-// ==========================================
-// 9. HTML5 GEOLOCATION
-// ==========================================
+$(document).on("click", "#locationBtn", function () {
 
-$("#locationBtn").on("click", function () {
-
-    let button = $(this);
+    const button = $(this);
 
     if (!navigator.geolocation) {
-
         $("#locationResult").text(
-            "Your browser does not support Geolocation."
+            "Location is not supported by your browser."
         );
-
         return;
-
     }
 
     button.prop("disabled", true).text("Getting Location...");
-
-    $("#locationResult").text(
-        "Please allow location permission in your browser."
-    );
 
     navigator.geolocation.getCurrentPosition(
 
         function (position) {
 
-            let latitude = position.coords.latitude;
-
-            let longitude = position.coords.longitude;
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
 
             userLocationText =
                 "Location: " +
-                latitude.toFixed(4) + ", " +
-                longitude.toFixed(4);
+                lat.toFixed(4) + ", " +
+                lng.toFixed(4);
 
-            $("#locationResult").html(
-                "<b>Location Found!</b><br>" +
-                "Latitude: " + latitude.toFixed(5) +
-                "<br>Longitude: " + longitude.toFixed(5)
+            $("#locationResult").text(
+                "Your location found successfully!"
             );
 
-            // Update Google Map
+            // Initialize map only once
+            if (!locationMap) {
 
-           // Update Google Map
-            let mapURL =
-                "https://maps.google.com/maps?q=" +
-                latitude + "," + longitude +
-                "&z=15&output=embed";
+                locationMap = L.map("locationMap", {
+                    zoomControl: true
+                });
 
-            $("#locationMap").attr("src", mapURL).removeAttr("hidden");
+                L.tileLayer(
+                    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                    {
+                        attribution: "&copy; OpenStreetMap contributors",
+                        maxZoom: 19
+                    }
+                ).addTo(locationMap);
 
-            // Update ticker
+            }
+
+            // Move map to current location
+            locationMap.setView([lat, lng], 16);
+
+            // Remove previous marker
+            if (locationMarker) {
+                locationMap.removeLayer(locationMarker);
+            }
+
+            // Add new marker
+            locationMarker = L.marker([lat, lng])
+                .addTo(locationMap)
+                .bindPopup("Your Current Location")
+                .openPopup();
+
+            // Make map recalculate its mobile dimensions
+            setTimeout(function () {
+                locationMap.invalidateSize(true);
+            }, 300);
 
             updateTicker();
 
-            button.prop("disabled", false).html(
-                '<i class="bi bi-geo-alt"></i> Find My Location'
-            );
+            button.prop("disabled", false)
+                .html('<i class="bi bi-geo-alt"></i> Find My Location');
 
         },
 
         function (error) {
 
-            let errorMessage = "Unable to get location.";
+            let message = "Unable to get your location.";
 
             if (error.code === 1) {
-                errorMessage = "Location permission denied. Please allow location access.";
+                message = "Please allow location permission.";
+            } else if (error.code === 2) {
+                message = "Location unavailable.";
+            } else if (error.code === 3) {
+                message = "Request timed out. Try again.";
             }
 
-            else if (error.code === 2) {
-                errorMessage = "Location information is unavailable.";
-            }
+            $("#locationResult").text(message);
 
-            else if (error.code === 3) {
-                errorMessage = "Location request timed out. Please try again.";
-            }
-
-            $("#locationResult").text(errorMessage);
-
-            userLocationText = "Location: Unavailable";
-
-            updateTicker();
-
-            button.prop("disabled", false).html(
-                '<i class="bi bi-geo-alt"></i> Find My Location'
-            );
+            button.prop("disabled", false)
+                .html('<i class="bi bi-geo-alt"></i> Find My Location');
 
         },
 
         {
-            enableHighAccuracy: true,
-            timeout: 15000,
-            maximumAge: 0
+            enableHighAccuracy: false,
+            timeout: 20000,
+            maximumAge: 60000
         }
 
     );
 
 });
-
 
 // ==========================================
 // 10. GALLERY POPUP

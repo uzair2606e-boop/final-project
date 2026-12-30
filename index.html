@@ -4,7 +4,7 @@
 <html lang="en">
 
 <head>
-
+         
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -36,6 +36,10 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet CSS -->
+     <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 
 </head>
@@ -610,43 +614,7 @@
     </div>
 
 </div>
-
-
-
-
-<!-- =====================================
-     STORE LOCATOR
-===================================== -->
-
-<!-- <section id="store" class="py-5">
-
-
-    <div class="container">
-
-
-        <h2 class="section-title">
-
-            FIND OUR STORE
-
-        </h2>
-
-
-        <div class="row justify-content-center">
-
-
-            <div class="col-md-8 text-center">
-
-
-                <i class="bi bi-geo-alt-fill store-icon"></i>
-
-
-                <h4>Alberto Watch Company</h4>
-
-
-                <p class="text-light">
-
-                    Visit our store for luxury watches,
-                    repairs and appra
+<!-- STORE LOCATOR -->
 
 <section id="store" class="py-5">
 
@@ -661,10 +629,10 @@
             <h4>Alberto Watch Company</h4>
 
             <p class="text-light">
-                Find your current location and view it on the map.
+                Find your current location on the map.
             </p>
 
-            <button class="btn btn-gold" id="locationBtn">
+            <button id="locationBtn" class="btn btn-gold" type="button">
                 <i class="bi bi-geo-alt"></i>
                 Find My Location
             </button>
@@ -673,69 +641,15 @@
                 Location not requested.
             </p>
 
-        </div> --> -->
-        <!-- =====================================
-     STORE LOCATOR
-===================================== -->
-
-<section id="store" class="py-5">
-    <div class="container">
-        <h2 class="section-title">FIND OUR STORE</h2>
-
-        <div class="text-center">
-            <i class="bi bi-geo-alt-fill store-icon"></i>
-            <h4>Alberto Watch Company</h4>
-            <p class="text-light">
-                Find your current location and view it on the map.
-            </p>
-
-            <button class="btn btn-gold" id="locationBtn">
-                <i class="bi bi-geo-alt"></i>
-                Find My Location
-            </button>
-
-            <p id="locationResult" class="text-warning mt-3">
-                Location not requested.
-            </p>
         </div>
 
-        <!-- Map (Initially Hidden) -->
-        <div class="mt-4">
-            <iframe
-                id="locationMap"
-                title="Alberto Watch Location Map"
-                src=""
-                width="100%"
-                height="350"
-                style="border:0;"
-                loading="lazy"
-                allowfullscreen
-                hidden>
-            </iframe>
-        </div>
+        <!-- MAP -->
+
+        <div id="locationMap"></div>
+
     </div>
+
 </section>
-
-        <!-- Map -->
-
-        <!-- <div class="mt-4">
-
-            <iframe
-                id="locationMap"
-                title="Alberto Watch Location Map"
-                src="https://www.google.com/maps?q=Karachi%2C%20Pakistan&output=embed"
-                width="100%"
-                height="350"
-                style="border:0;"
-                loading="lazy"
-                allowfullscreen>
-            </iframe>
-
-        </div>
-
-    </div>
-
-</section> -->
 
 
 
@@ -1046,27 +960,7 @@
 
 
 
-<!-- =====================================
-     BOTTOM DATE TIME LOCATION TICKER
-===================================== -->
 
-
-<!-- LIVE INFORMATION TICKER -->
-<!-- 
- <div class="ticker">
-
-    <div class="ticker-track" id="tickerText">
-
-        <span>
-            Welcome to Alberto Watch Company!
-            | Current Date: Loading...
-            | Current Time: Loading...
-            | Location: Waiting for permission...
-        </span>
-
-    </div> --> -->
-
-</div> -->
 <!-- LIVE INFORMATION TICKER -->
 
 <div class="ticker">
@@ -1096,6 +990,9 @@
 <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
 </script>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 
 
